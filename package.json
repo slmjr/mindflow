@@ -1,0 +1,11 @@
+{
+  "name": "mindflow-local-canvas",
+  "version": "2.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/check.mjs",
+    "start": "node scripts/serve.mjs"
+  }
+}
