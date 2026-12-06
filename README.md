@@ -2,6 +2,13 @@
 
 Mindflow is a private, local-first spatial thinking canvas. Capture ideas quickly, arrange them freely, draw meaningful relationships, and step back to notice what is forming.
 
+**[Live demo](https://slmjr.github.io/mindflow/)** · **[Download the single HTML file](https://github.com/slmjr/mindflow/raw/main/index.html)**
+
+![Mindflow sample space: linked thought cards on a canvas](docs/screenshot.png)
+
+*Screenshot of the running app with sample content.*
+
+
 The complete app is a single `index.html` file. There is no build step for users, account, server, analytics, or required AI connection.
 
 ## What makes it useful
@@ -62,6 +69,10 @@ There are no package dependencies. Edit the files under `src/`, run the build, a
 ## Privacy
 
 See [PRIVACY.md](PRIVACY.md). In short: local work stays in the browser unless the user deliberately runs an API reflection. No analytics or third-party runtime assets are loaded.
+
+## How it was built
+
+Built by one developer in Japan, working with AI coding assistants (OpenAI Codex and Grok Bot agents). The ideas, scope and review are mine; the assistants wrote most of the code. It is plain HTML, CSS and JavaScript in the browser, with no backend, no account and no analytics, so everything stays on your device unless you choose an AI provider and add your own key.
 
 ## License and support
 
