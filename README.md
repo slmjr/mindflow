@@ -1,12 +1,12 @@
 # Mindflow
 
-Mindflow is a private, local-first spatial thinking canvas. Capture ideas quickly, arrange them freely, draw meaningful relationships, and step back to notice what is forming.
+Mindflow is a private canvas for thinking through a project, a decision, or a weekend away. Connect thoughts on a map, then switch to a readable outline to see what you can do next.
 
 **[Live demo](https://slmjr.github.io/mindflow/)** · **[Download the single HTML file](https://github.com/slmjr/mindflow/raw/main/index.html)**
 
-![Mindflow sample space: linked thought cards on a canvas](docs/screenshot.png)
+![An editable Kyoto weekend map with ideas, questions, notes and actions](docs/screenshot.png)
 
-*Screenshot of the running app with sample content.*
+*The Kyoto weekend example opens on first use. Choose New space to start with a blank canvas.*
 
 
 The complete app is a single `index.html` file. There is no build step for users, account, server, analytics, or required AI connection.
@@ -15,7 +15,9 @@ The complete app is a single `index.html` file. There is no build step for users
 
 - Multiple independent thought spaces.
 - Infinite-feeling canvas with cursor-centred zoom, panning, fit-to-view, an interactive minimap, and native pinch/two-finger navigation on touch screens.
-- Rich thought cards with kinds, energy colours, tags, details, timestamps, drag-and-drop, duplication, and deletion.
+- Thought cards with tags, details, energy colours and four optional illustrated covers.
+- A phone-friendly Outline with filters, linked thoughts and action checkboxes. Completed actions also appear as checked tasks in Markdown.
+- Branch from a thought and arrange the map by connection or kind.
 - Typed, editable, optionally labelled connections that remain attached while thoughts move.
 - Named visual areas for gathering clusters; dragging an area moves every thought inside it, and areas are preserved in backups and exports.
 - Thread Lens for quieting unrelated thoughts and following a connected neighbourhood one, two, or three relationship steps at a time.
@@ -23,7 +25,7 @@ The complete app is a single `index.html` file. There is no build step for users
 - Evolution View for scrubbing or playing through the growth of a canvas, with a private activity trail for meaningful changes made in version 2.3 and later.
 - Fast bottom-bar capture, double-click placement, search, filters, and keyboard shortcuts.
 - Undo/redo, automatic local saving, filter recovery, and migration from the original `mindflow_data` format.
-- Project, decision, and weekly-reflection templates.
+- Trip, project, decision, and weekly reflection templates.
 - Private local reflection: themes, unlinked thoughts, central threads, actions, and possible relationships.
 - Optional AI reflection through Venice.ai, the OpenAI API, or another OpenAI-compatible Chat Completions endpoint. Suggested questions and connections require explicit approval.
 - Text/Markdown/JSON note import; complete JSON backup/restore; Markdown outline, SVG canvas, and print/PDF export.
@@ -34,11 +36,17 @@ The complete app is a single `index.html` file. There is no build step for users
 
 Download `index.html` and open it in a modern browser. Everything needed to run Mindflow is embedded in that file.
 
-Start by typing into **Catch a thought…** or double-clicking the canvas. Drag cards to arrange them, choose the connect tool to relate two thoughts, and open **Reflect** when you want a wider view. Add a named area when a cluster begins to form. Select a thought and choose **Thread Lens** when the full canvas feels noisy.
+Select **A slow weekend in Kyoto** and press **B**. Type “Book train tickets” and press Enter. The new action and its link appear together. Choose **Outline → Actions** to check it off. The canvas and outline share one space. On a phone, tap a thought in the zoomed-out map to bring it closer.
+
+- Press **Q** to capture a thought. The pencil menu lets you pick a kind or use automatic detection.
+- Select a card and choose **Branch** to grow the map, or **Connect** to relate two existing thoughts. Double-click a card to edit it.
+- Choose **Arrange thoughts → By connection** to group related cards. Select a card first to use it as the centre of its group. Area boundaries stay in place. Undo returns to the previous layout and zoom.
+- Press **O** to switch views, **/** to search or **0** to fit the canvas. Choose **Reflect** for local suggestions.
+- Open the space name to switch spaces, rename one, create a blank space, or start from a template. Existing users can find the Kyoto example in Templates.
 
 Open the main menu to build a **Journey** or revisit the space in **Evolution View**. A journey is an ordered presentation path saved with that space. Evolution View reconstructs when thoughts, connections, and areas entered the canvas from their timestamps; from version 2.3 onward it also records a concise local trail of meaningful changes. It is a growth view, not full document version control: editing a card does not retain every previous wording or position.
 
-The app saves journeys and evolution activity to browser storage alongside the canvas. Use **Export & backup → Complete JSON backup** regularly, especially before clearing browser data or moving devices.
+The app saves journeys and evolution activity to browser storage alongside the canvas. Use **Export & backup → Complete JSON backup** regularly, especially before clearing browser data or moving devices. If another tab changes the saved copy, export any edits in the older tab before reloading. Mindflow cannot merge concurrent edits.
 
 ## Optional AI
 
@@ -64,7 +72,9 @@ npm test
 npm start
 ```
 
-There are no package dependencies. Edit the files under `src/`, run the build, and commit the generated standalone `index.html`.
+Building, running and testing the app with `npm test` require only Node.js. Edit the files under `src/`, run the build, and commit the generated standalone `index.html`.
+
+For the optional browser checks, make Chrome and the `playwright` Node package available, then run `npm run test:browser`. The tests use temporary browser contexts and open the local HTML file. They make no provider calls.
 
 ## Privacy
 
