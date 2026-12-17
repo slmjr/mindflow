@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.4.0 — 2026-12-14
+
+- Added an editable Kyoto weekend sample for new users, four optional illustrated covers, and a refreshed light and dark canvas.
+- Added Outline with filters, action checkboxes, progress, linked thoughts and jumps back to the canvas. Phones open in Outline.
+- Added one-step branching, a kind picker for quick capture, and automatic arrangement by connection or kind. Undo includes the previous view.
+- Updated SVG and print output with covers and labels, and Markdown with action checkboxes.
+- Fixed panning over cards, cancelling blank forms, keyboard shortcuts during editing, search and reflection navigation, and missing events in grouped Evolution moments.
+- Kept existing storage keys and removed silent truncation of large saved boards. A tab that sees another save warns before it can overwrite that copy.
+- Added graph, migration, export and optional Chrome interaction tests.
+
 ## 2.3.0 — 2026-08-12
 
 - Added Journey Mode for selecting, ordering, searching, and presenting a purposeful path through any space.

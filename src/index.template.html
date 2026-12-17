@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#f4f0e7">
+  <meta name="theme-color" content="#f8f9fd">
   <meta name="description" content="A private, local-first spatial thinking canvas for shaping ideas and finding connections.">
   <title>Mindflow — Shape what you're thinking</title>
   <style>/*__STYLES__*/</style>
@@ -12,18 +12,31 @@
   <a class="skip-link" href="#mindCanvas">Skip to canvas</a>
   <div id="app" class="app-shell">
     <header class="topbar">
-      <button id="spacesBtn" class="brand" type="button" aria-label="Open spaces">
-        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span><strong>Mindflow</strong><small id="boardNameHeader">Untitled space</small></span>
-        <svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg>
-      </button>
+      <div class="identity">
+        <span class="wordmark">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <defs><linearGradient id="fold" x2="1" y2="1"><stop stop-color="#9f7aff"/><stop offset="1" stop-color="#5035d6"/></linearGradient></defs>
+            <path fill="url(#fold)" d="M2 28V10c0-5 5-6 8-3l10 12 10-12c3-3 8-2 8 3v18c0 5-7 7-9 2V19l-6 8c-1.5 2-4.5 2-6 0L2 10z"/>
+            <path fill="#6944e9" d="M2 10c0-2 1-4 3-4 3-1 5 1 6 4v16L6 32c-2 2-4 1-4-1Z"/>
+            <path fill="#b19aff" d="M29 9q5-7 9 0v19c0 6-9 6-9 0z"/>
+          </svg>Mindflow
+        </span>
+        <button id="spacesBtn" class="brand" type="button" aria-label="Open spaces" title="Switch or rename spaces">
+          <span id="boardNameHeader">Untitled space</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+      </div>
+      <nav class="views" aria-label="Space view">
+        <button id="canvasView" type="button" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="5" width="7" height="7" rx="1.6"/><rect x="5" y="14" width="7" height="7" rx="1.6"/><path d="M10 6.5h4M8.5 10v4M12 17.5h5.5V12"/></svg>Canvas</button>
+        <button id="outlineView" type="button" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1" /></svg>Outline</button>
+      </nav>
       <div class="top-actions">
         <div id="saveStatus" class="save-status" role="status"><span></span>Saved locally</div>
         <button id="undoBtn" class="icon-button desktop-only" type="button" aria-label="Undo" title="Undo (Ctrl/Cmd+Z)" disabled><svg viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M5 12h9a5 5 0 0 1 5 5"/></svg></button>
         <button id="redoBtn" class="icon-button desktop-only" type="button" aria-label="Redo" title="Redo (Ctrl/Cmd+Shift+Z)" disabled><svg viewBox="0 0 24 24"><path d="m15 7 5 5-5 5m4-5h-9a5 5 0 0 0-5 5"/></svg></button>
         <button id="searchBtn" class="icon-button" type="button" aria-label="Search thoughts" title="Search (/) "><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></button>
-        <button id="insightsBtn" class="button subtle" type="button"><svg viewBox="0 0 24 24"><path d="M12 3 14 9l6 2-6 2-2 6-2-6-6-2 6-2 2-6Z"/></svg><span>Reflect</span></button>
-        <button id="moreBtn" class="icon-button" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+        <button id="insightsBtn" class="button primary" type="button" aria-label="Reflect"><svg viewBox="0 0 24 24"><path d="M10 4c1.1 6 2.3 7.2 8 8.5-5.7 1.3-6.9 2.6-8 8.5-1.1-5.9-2.3-7.2-8-8.5C7.7 11.2 8.9 10 10 4ZM19 2v6m-3-3h6"/></svg><span>Reflect</span></button>
+        <button id="moreBtn" class="icon-button" type="button" aria-label="Open menu" title="Menu"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
       </div>
     </header>
 
@@ -36,7 +49,7 @@
         <div id="kindFilters" class="filter-chips" role="group" aria-label="Thought type filters"></div>
       </div>
       <div class="drawer-section drawer-foot">
-        <button id="templatesBtn" class="menu-row" type="button"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M10 10v10"/></svg><span><strong>Start from a template</strong><small>Project, decision, reflection</small></span></button>
+        <button id="templatesBtn" class="menu-row" type="button"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M10 10v10"/></svg><span><strong>Start from a template</strong><small>Trip, project, decision, reflection</small></span></button>
       </div>
     </aside>
 
@@ -49,10 +62,22 @@
       <button id="addFrameBtn" class="rail-button" type="button" aria-label="Add a named area" title="Add a named area (A)"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M7 9h7"/></svg></button>
       <button id="mobileFitBtn" class="rail-button mobile-only" type="button" aria-label="Find all thoughts" title="Fit all thoughts"><svg viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M8 20H4v-4m12 4h4v-4"/></svg></button>
       <span class="rail-separator"></span>
-      <button id="organizeBtn" class="rail-button" type="button" aria-label="Organize thoughts" title="Organize visible thoughts"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></button>
+      <button id="organizeBtn" class="rail-button" type="button" aria-label="Organize thoughts" title="Arrange thoughts"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></button>
     </nav>
 
     <main id="mindCanvas" class="mind-canvas" tabindex="0" aria-label="Mindflow spatial canvas">
+      <div class="space-actions">
+        <button id="freshSpace" type="button"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New space</button>
+        <button id="browseTemplates" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 10h18M11 10v11"/></svg>Templates</button>
+      </div>
+      <section id="outline" class="outline hidden" aria-label="Space outline">
+        <div class="outline-inner">
+          <div class="outline-head"><div><h1 id="outlineTitle"></h1><p id="outlineStats"></p></div>
+          <button id="outlineAdd" type="button" class="button secondary"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Thought</button></div>
+          <div id="outlineFilters" role="group" aria-label="Filter outline"></div>
+          <div id="outlineList"></div>
+        </div>
+      </section>
       <div class="canvas-grid" aria-hidden="true"></div>
       <div id="world" class="world">
         <div id="frameLayer" class="frame-layer" aria-label="Named areas"></div>
@@ -68,31 +93,28 @@
       <div id="connectionHint" class="connection-hint hidden" role="status">Choose a second thought <kbd>Esc</kbd> to cancel</div>
       <div id="focusStatus" class="focus-status hidden" role="status"></div>
       <button id="filterStatus" class="filter-status hidden" type="button"></button>
-      <div id="selectionToolbar" class="selection-toolbar hidden">
-        <button data-selection-action="edit" type="button">Edit</button>
-        <button data-selection-action="connect" type="button">Connect</button>
-        <button data-selection-action="duplicate" type="button">Duplicate</button>
-        <button data-selection-action="delete" class="danger-text" type="button">Delete</button>
-      </div>
+      <div id="selectionToolbar" role="group" aria-label="Selection actions" class="selection-toolbar hidden"></div>
 
       <section id="searchPanel" class="search-panel hidden" aria-label="Search thoughts">
-        <div class="search-input-wrap"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input id="searchInput" type="search" placeholder="Search thoughts and tags…" autocomplete="off"><kbd>Esc</kbd></div>
+        <div class="search-input-wrap"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input id="searchInput" type="search" aria-label="Search thoughts and tags" placeholder="Search thoughts and tags…" autocomplete="off"><button id="closeSearch" type="button" aria-label="Close search">×</button></div>
         <div id="searchResults" class="search-results"></div>
       </section>
 
       <div class="canvas-bottom">
         <form id="quickCaptureForm" class="quick-capture">
-          <span class="capture-dot"></span>
+          <div class="branch-info hidden" id="branchInfo"><svg viewBox="0 0 24 24"><path d="M6 3v9a4 4 0 0 0 4 4h10m-5-5 5 5-5 5"/></svg><span></span><button type="button" id="cancelBranch" aria-label="Cancel branch">×</button></div>
+          <button type="button" id="captureKind" aria-label="Choose thought kind" title="Choose thought kind" aria-expanded="false" aria-controls="kindChoices"></button>
+          <div id="kindChoices" class="hidden" role="group" aria-label="Quick capture kind"></div>
           <input id="quickCaptureInput" type="text" maxlength="240" placeholder="Catch a thought…" aria-label="Quick capture thought" autocomplete="off">
-          <button type="submit" aria-label="Add thought"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button class="submit-thought" type="submit" aria-label="Add thought"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
         </form>
-        <div class="zoom-controls" aria-label="Canvas zoom">
+      </div>
+      <div class="zoom-controls" aria-label="Canvas zoom">
           <button id="zoomOutBtn" type="button" aria-label="Zoom out">−</button>
           <button id="zoomLevelBtn" type="button" aria-label="Reset zoom"><span id="zoomLevel">100%</span></button>
           <button id="zoomInBtn" type="button" aria-label="Zoom in">+</button>
           <button id="fitBtn" type="button" aria-label="Fit thoughts in view" title="Fit to view (0)"><svg viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M8 20H4v-4m12 4h4v-4"/></svg></button>
         </div>
-      </div>
 
       <button id="minimap" class="minimap" type="button" aria-label="Overview map. Click to move around the canvas"><span id="minimapNodes"></span><i id="minimapViewport"></i></button>
     </main>
@@ -116,6 +138,11 @@
   </div>
 
   <div id="moreMenu" class="popover hidden" role="menu">
+    <div class="mobile-history">
+      <button id="undoMobile" role="menuitem" type="button" disabled><svg viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M5 12h9a5 5 0 0 1 5 5"/></svg>Undo</button>
+      <button id="redoMobile" role="menuitem" type="button" disabled><svg viewBox="0 0 24 24"><path d="m15 7 5 5-5 5m4-5h-9a5 5 0 0 0-5 5"/></svg>Redo</button>
+    </div>
+    <button id="arrangeMobile" class="mobile-only" role="menuitem" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Arrange thoughts</button>
     <button id="journeyBtn" role="menuitem" type="button"><svg viewBox="0 0 24 24"><path d="M5 18c4-9 10-9 14-12M6 7h.01M18 17h.01"/><circle cx="6" cy="7" r="2"/><circle cx="18" cy="17" r="2"/></svg>Journey mode</button>
     <button id="evolutionBtn" role="menuitem" type="button"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.6M4 4v4.6h4.6M12 7v5l3 2"/></svg>Evolution view</button>
     <span class="menu-separator"></span>
@@ -129,38 +156,39 @@
 
   <dialog id="thoughtDialog" class="modal thought-dialog">
     <form method="dialog" id="thoughtForm">
-      <div class="modal-head"><div><span id="thoughtDialogEyebrow" class="eyebrow">New thought</span><h2 id="thoughtDialogTitle">Give it a little shape</h2></div><button class="icon-button" value="cancel" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <div class="modal-head"><div><span id="thoughtDialogEyebrow" class="eyebrow">New thought</span><h2 id="thoughtDialogTitle">Add a thought</h2></div><button class="icon-button" value="cancel" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
       <input id="thoughtId" type="hidden">
-      <label class="field"><span>Thought</span><textarea id="thoughtText" rows="5" maxlength="2000" placeholder="What is asking for your attention?" required></textarea><small><span id="thoughtCount">0</span>/2,000</small></label>
+      <label class="field"><span>Thought</span><textarea id="thoughtText" rows="3" maxlength="2000" placeholder="What is asking for your attention?" required></textarea><small><span id="thoughtCount">0</span>/2,000</small></label>
       <div class="form-grid two">
         <label class="field"><span>Kind</span><select id="thoughtKind"><option value="idea">Idea</option><option value="question">Question</option><option value="action">Action</option><option value="note">Note</option></select></label>
         <label class="field"><span>Energy</span><select id="thoughtEnergy"><option value="violet">Imaginative</option><option value="blue">Calm</option><option value="green">Growing</option><option value="amber">Active</option><option value="rose">Important</option></select></label>
       </div>
+      <fieldset class="cover-picker"><legend>Cover</legend><div id="coverChoices"></div></fieldset>
       <label class="field"><span>Tags <em>separate with commas</em></span><input id="thoughtTags" type="text" maxlength="160" placeholder="work, writing, next step"></label>
-      <label class="field"><span>Details <em>optional</em></span><textarea id="thoughtDetails" rows="3" maxlength="4000" placeholder="Context, links, or the next small step…"></textarea></label>
-      <div class="modal-actions"><button class="button ghost" value="cancel">Cancel</button><button id="saveThoughtBtn" class="button primary" value="default">Release to canvas</button></div>
+      <label class="field"><span>Details <em>optional</em></span><textarea id="thoughtDetails" rows="2" maxlength="4000" placeholder="Context, links, or the next small step…"></textarea></label>
+      <div class="modal-actions"><button class="button ghost" type="button" data-cancel value="cancel">Cancel</button><button id="saveThoughtBtn" class="button primary" value="default">Release to canvas</button></div>
     </form>
   </dialog>
 
   <dialog id="connectionDialog" class="modal compact-modal">
     <form method="dialog" id="connectionForm">
-      <div class="modal-head"><div><span id="connectionEyebrow" class="eyebrow">Connect thoughts</span><h2 id="connectionTitle">What is the relationship?</h2></div><button class="icon-button" value="cancel" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <div class="modal-head"><div><span id="connectionEyebrow" class="eyebrow">Connect thoughts</span><h2 id="connectionTitle">What is the relationship?</h2></div><button class="icon-button" type="button" data-cancel value="cancel" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
       <input id="edgeId" type="hidden"><input id="edgeFrom" type="hidden"><input id="edgeTo" type="hidden">
       <label class="field"><span>Relationship</span><select id="edgeType"><option value="relates">relates to</option><option value="supports">supports</option><option value="leads">leads to</option><option value="challenges">challenges</option><option value="answers">answers</option><option value="part">is part of</option></select></label>
       <label class="field"><span>Label <em>optional</em></span><input id="edgeLabel" type="text" maxlength="80" placeholder="Why these belong together"></label>
       <div class="connection-preview"><span id="edgeFromPreview"></span><i>→</i><span id="edgeToPreview"></span></div>
-      <div class="modal-actions"><button class="button ghost" value="cancel">Cancel</button><button id="saveConnectionBtn" class="button primary" value="default">Create connection</button></div>
+      <div class="modal-actions"><button class="button ghost" type="button" data-cancel value="cancel">Cancel</button><button id="saveConnectionBtn" class="button primary" value="default">Create connection</button></div>
     </form>
   </dialog>
 
   <dialog id="frameDialog" class="modal compact-modal">
     <form method="dialog" id="frameForm">
-      <div class="modal-head"><div><span id="frameEyebrow" class="eyebrow">New area</span><h2 id="frameTitle">Gather a cluster</h2></div><button class="icon-button" value="cancel" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <div class="modal-head"><div><span id="frameEyebrow" class="eyebrow">New area</span><h2 id="frameTitle">Gather a cluster</h2></div><button class="icon-button" type="button" data-cancel value="cancel" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
       <input id="frameId" type="hidden">
       <label class="field"><span>Area name</span><input id="frameName" type="text" maxlength="80" placeholder="Research, possibilities, next steps…" required></label>
       <label class="field"><span>Colour</span><select id="frameColor"><option value="violet">Violet</option><option value="blue">Blue</option><option value="green">Green</option><option value="amber">Amber</option><option value="rose">Rose</option></select></label>
       <p class="dialog-note">Drag the area header to move the area and every thought inside it. Use the corner handle to resize.</p>
-      <div class="modal-actions"><button class="button ghost" value="cancel">Cancel</button><button id="saveFrameBtn" class="button primary" value="default">Create area</button></div>
+      <div class="modal-actions"><button class="button ghost" type="button" data-cancel value="cancel">Cancel</button><button id="saveFrameBtn" class="button primary" value="default">Create area</button></div>
     </form>
   </dialog>
 
@@ -190,21 +218,34 @@
     <footer class="evolution-controls"><button id="evolutionPrevBtn" class="icon-button" type="button" aria-label="Previous moment">←</button><button id="evolutionPlayBtn" class="button secondary" type="button">Play</button><input id="evolutionRange" type="range" min="0" max="0" value="0" aria-label="Evolution moment"><button id="evolutionNextBtn" class="icon-button" type="button" aria-label="Next moment">→</button><time id="evolutionTime"></time></footer>
   </dialog>
 
-  <dialog id="boardDialog" class="modal compact-modal"><form method="dialog" id="boardForm"><div class="modal-head"><div><span class="eyebrow">A fresh canvas</span><h2>Name this space</h2></div><button class="icon-button" value="cancel" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><input id="boardEditId" type="hidden"><label class="field"><span>Space name</span><input id="boardTitleInput" type="text" maxlength="80" placeholder="My next chapter" required></label><div class="modal-actions"><button class="button ghost" value="cancel">Cancel</button><button class="button primary" value="default">Save space</button></div></form></dialog>
+  <dialog id="boardDialog" class="modal compact-modal"><form method="dialog" id="boardForm"><div class="modal-head"><div><span class="eyebrow">A fresh canvas</span><h2>Name this space</h2></div><button class="icon-button" type="button" data-cancel value="cancel" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><input id="boardEditId" type="hidden"><label class="field"><span>Space name</span><input id="boardTitleInput" type="text" maxlength="80" placeholder="My next chapter" required></label><div class="modal-actions"><button class="button ghost" type="button" data-cancel value="cancel">Cancel</button><button class="button primary" value="default">Save space</button></div></form></dialog>
 
-  <dialog id="templatesDialog" class="modal wide-modal"><div class="modal-head"><div><span class="eyebrow">Gentle beginnings</span><h2>Choose a starting shape</h2></div><button class="icon-button" data-dialog-close="templatesDialog" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div id="templateGrid" class="template-grid"></div></dialog>
+  <dialog id="arrangeDialog" class="modal compact-modal" aria-labelledby="arrangeTitle">
+    <div class="modal-head">
+      <div><span class="eyebrow">Canvas layout</span><h2 id="arrangeTitle">Arrange thoughts</h2></div>
+      <button class="icon-button" type="button" data-dialog-close="arrangeDialog" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="arrange-options">
+      <button type="button" data-arrange="links"><svg viewBox="0 0 60 46"><path d="M11 23h38M30 23l16-15M30 23l16 15"/><rect x="1" y="19" width="13" height="8" rx="3"/><rect x="22" y="18" width="16" height="10" rx="3"/><rect x="44" y="4" width="13" height="8" rx="3"/><rect x="44" y="19" width="13" height="8" rx="3"/><rect x="44" y="34" width="13" height="8" rx="3"/></svg>
+        <span><strong>By connection</strong><small id="arrangeHint"></small></span></button>
+      <button type="button" data-arrange="kind"><svg viewBox="0 0 60 46"><rect x="4" y="6" width="13" height="8" rx="3"/><rect x="4" y="19" width="13" height="8" rx="3"/><rect x="23" y="6" width="13" height="8" rx="3"/><rect x="42" y="6" width="13" height="8" rx="3"/><rect x="42" y="19" width="13" height="8" rx="3"/><rect x="42" y="32" width="13" height="8" rx="3"/></svg>
+        <span><strong>By kind</strong><small>Give ideas, questions, actions and notes their own columns.</small></span></button>
+    </div>
+    <p id="arrangeScope" class="dialog-note"></p>
+  </dialog>
 
-  <dialog id="importDialog" class="modal wide-modal"><form method="dialog" id="importForm"><div class="modal-head"><div><span class="eyebrow">Bring scattered notes together</span><h2>Import notes</h2></div><button class="icon-button" value="cancel" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="import-tabs" role="tablist"><button class="active" data-import-tab="paste" type="button">Paste text</button><button data-import-tab="file" type="button">Choose a file</button></div><div id="pasteImportPanel"><label class="field"><span>One thought per line or paragraph</span><textarea id="importText" rows="10" maxlength="100000" placeholder="Paste a list, meeting notes, a journal excerpt, or a rough outline…"></textarea></label></div><div id="fileImportPanel" class="hidden"><label class="file-drop" for="importFile"><svg viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M5 20h14"/></svg><strong>Choose TXT, Markdown, or JSON</strong><span>Files are read on this device and are not uploaded.</span></label><input id="importFile" class="visually-hidden" type="file" accept=".txt,.md,.markdown,.json,text/plain,application/json"><div id="importFileName" class="file-name"></div></div><label class="check-row"><input id="importConnect" type="checkbox" checked><span>Connect imported thoughts in reading order</span></label><div class="modal-actions"><button class="button ghost" value="cancel">Cancel</button><button class="button primary" value="default">Add to this space</button></div></form></dialog>
+  <dialog id="templatesDialog" class="modal wide-modal"><div class="modal-head"><div><span class="eyebrow">New space</span><h2>Start from a template</h2></div><button class="icon-button" data-dialog-close="templatesDialog" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div id="templateGrid" class="template-grid"></div></dialog>
+
+  <dialog id="importDialog" class="modal wide-modal"><form method="dialog" id="importForm"><div class="modal-head"><div><span class="eyebrow">Bring scattered notes together</span><h2>Import notes</h2></div><button class="icon-button" type="button" data-cancel value="cancel" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="import-tabs" role="tablist"><button class="active" data-import-tab="paste" type="button">Paste text</button><button data-import-tab="file" type="button">Choose a file</button></div><div id="pasteImportPanel"><label class="field"><span>One thought per line or paragraph</span><textarea id="importText" rows="10" maxlength="100000" placeholder="Paste a list, meeting notes, a journal excerpt, or a rough outline…"></textarea></label></div><div id="fileImportPanel" class="hidden"><label class="file-drop" for="importFile"><svg viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M5 20h14"/></svg><strong>Choose TXT, Markdown, or JSON</strong><span>Files are read on this device and are not uploaded.</span></label><input id="importFile" class="visually-hidden" type="file" accept=".txt,.md,.markdown,.json,text/plain,application/json"><div id="importFileName" class="file-name"></div></div><label class="check-row"><input id="importConnect" type="checkbox" checked><span>Connect imported thoughts in reading order</span></label><div class="modal-actions"><button class="button ghost" type="button" data-cancel value="cancel">Cancel</button><button class="button primary" value="default">Add to this space</button></div></form></dialog>
 
   <dialog id="exportDialog" class="modal wide-modal"><div class="modal-head"><div><span class="eyebrow">Your ideas, never trapped</span><h2>Export & backup</h2></div><button class="icon-button" data-dialog-close="exportDialog" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="export-grid"><button data-export="json" type="button"><strong>Complete JSON backup</strong><span>All spaces, links, and settings</span></button><button data-export="markdown" type="button"><strong>Markdown outline</strong><span>Readable notes grouped by kind</span></button><button data-export="svg" type="button"><strong>Canvas SVG</strong><span>A scalable image of this space</span></button><button data-export="print" type="button"><strong>Print / PDF</strong><span>Use the browser print dialog</span></button></div><div class="restore-row"><div><strong>Restore a complete backup</strong><span>This replaces all spaces currently saved in Mindflow.</span></div><label class="button secondary" for="restoreFile">Choose JSON</label><input id="restoreFile" class="visually-hidden" type="file" accept=".json,application/json"></div></dialog>
 
-  <dialog id="settingsDialog" class="modal wide-modal"><form method="dialog" id="settingsForm"><div class="modal-head"><div><span class="eyebrow">Make it yours</span><h2>Settings</h2></div><button class="icon-button" value="cancel" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="settings-section"><h3>Appearance</h3><div class="segmented" id="themeChoices" role="radiogroup" aria-label="Theme"><button data-theme="system" type="button">System</button><button data-theme="light" type="button">Light</button><button data-theme="dark" type="button">Dark</button></div><label class="check-row"><input id="reducedMotion" type="checkbox"><span>Reduce motion and ambient animation</span></label></div><div class="settings-section"><h3>Optional AI provider</h3><p class="settings-copy">Mindflow works fully in Local mode. API modes send a limited snapshot of the current space directly from this browser to the provider you choose.</p><label class="field"><span>Provider</span><select id="providerSelect"><option value="local">Local only — no API</option><option value="venice">Venice.ai</option><option value="openai">OpenAI API</option><option value="custom">Other OpenAI-compatible API</option></select></label><div id="apiFields" class="hidden"><div id="customEndpointWrap" class="hidden"><label class="field"><span>Chat Completions endpoint</span><input id="endpointInput" type="url" placeholder="https://example.com/v1/chat/completions"></label></div><div class="form-grid two"><label class="field"><span>Model</span><input id="modelInput" type="text" maxlength="120" autocomplete="off"></label><label class="field"><span>API key</span><input id="apiKeyInput" type="password" maxlength="500" autocomplete="off" placeholder="Used only for requests"></label></div><label class="check-row"><input id="rememberKey" type="checkbox"><span>Remember this key on this device <em>(less safe)</em></span></label><div id="providerWarning" class="provider-warning"></div><div class="row-actions"><button id="testProviderBtn" class="button secondary" type="button">Test connection</button><button id="forgetKeysBtn" class="text-button danger-text" type="button">Forget saved keys</button></div></div></div><div class="modal-actions"><button class="button ghost" value="cancel">Cancel</button><button class="button primary" value="default">Save settings</button></div></form></dialog>
+  <dialog id="settingsDialog" class="modal wide-modal"><form method="dialog" id="settingsForm"><div class="modal-head"><div><span class="eyebrow">Make it yours</span><h2>Settings</h2></div><button class="icon-button" type="button" data-cancel value="cancel" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="settings-section"><h3>Appearance</h3><div class="segmented" id="themeChoices" role="radiogroup" aria-label="Theme"><button data-theme="system" type="button">System</button><button data-theme="light" type="button">Light</button><button data-theme="dark" type="button">Dark</button></div><label class="check-row"><input id="reducedMotion" type="checkbox"><span>Reduce motion and ambient animation</span></label></div><div class="settings-section"><h3>Optional AI provider</h3><p class="settings-copy">Mindflow works fully in Local mode. API modes send a limited snapshot of the current space directly from this browser to the provider you choose.</p><label class="field"><span>Provider</span><select id="providerSelect"><option value="local">Local only — no API</option><option value="venice">Venice.ai</option><option value="openai">OpenAI API</option><option value="custom">Other OpenAI-compatible API</option></select></label><div id="apiFields" class="hidden"><div id="customEndpointWrap" class="hidden"><label class="field"><span>Chat Completions endpoint</span><input id="endpointInput" type="url" placeholder="https://example.com/v1/chat/completions"></label></div><div class="form-grid two"><label class="field"><span>Model</span><input id="modelInput" type="text" maxlength="120" autocomplete="off"></label><label class="field"><span>API key</span><input id="apiKeyInput" type="password" maxlength="500" autocomplete="off" placeholder="Used only for requests"></label></div><label class="check-row"><input id="rememberKey" type="checkbox"><span>Remember this key on this device <em>(less safe)</em></span></label><div id="providerWarning" class="provider-warning"></div><div class="row-actions"><button id="testProviderBtn" class="button secondary" type="button">Test connection</button><button id="forgetKeysBtn" class="text-button danger-text" type="button">Forget saved keys</button></div></div></div><div class="modal-actions"><button class="button ghost" type="button" data-cancel value="cancel">Cancel</button><button class="button primary" value="default">Save settings</button></div></form></dialog>
 
-  <dialog id="shortcutsDialog" class="modal compact-modal"><div class="modal-head"><div><span class="eyebrow">Move at thought speed</span><h2>Keyboard shortcuts</h2></div><button class="icon-button" data-dialog-close="shortcutsDialog" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="shortcut-list"><span>New thought / named area</span><kbd>N / A</kbd><span>Search</span><kbd>/</kbd><span>Select / pan / connect</span><kbd>V / H / C</kbd><span>Thread Lens / exit lens</span><kbd>F / ⇧ F</kbd><span>Journey / evolution</span><kbd>J / T</kbd><span>Fit everything</span><kbd>0</kbd><span>Zoom</span><kbd>+ / −</kbd><span>Undo / redo</span><kbd>Ctrl Z / ⇧ Ctrl Z</kbd><span>Delete selection</span><kbd>Delete</kbd><span>Cancel current action</span><kbd>Esc</kbd></div></dialog>
+  <dialog id="shortcutsDialog" class="modal compact-modal"><div class="modal-head"><div><span class="eyebrow">Move at thought speed</span><h2>Keyboard shortcuts</h2></div><button class="icon-button" data-dialog-close="shortcutsDialog" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="shortcut-list"><span>New thought / named area</span><kbd>N / A</kbd><span>Branch from selection</span><kbd>B</kbd><span>Switch canvas / outline</span><kbd>O</kbd><span>Quick capture</span><kbd>Q</kbd><span>Search</span><kbd>/</kbd><span>Select / pan / connect</span><kbd>V / H / C</kbd><span>Thread Lens / exit lens</span><kbd>F / ⇧ F</kbd><span>Journey / evolution</span><kbd>J / T</kbd><span>Fit everything</span><kbd>0</kbd><span>Zoom</span><kbd>+ / −</kbd><span>Undo / redo</span><kbd>Ctrl Z / ⇧ Ctrl Z</kbd><span>Delete selection</span><kbd>Delete</kbd><span>Cancel current action</span><kbd>Esc</kbd></div></dialog>
 
   <dialog id="aboutDialog" class="modal wide-modal"><div class="modal-head"><div><span class="eyebrow">Free and local-first</span><h2>About Mindflow</h2></div><button class="icon-button" data-dialog-close="aboutDialog" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="about-grid"><div><p>Mindflow is a calm place to catch, arrange, group, and connect thoughts. Named areas help ideas form neighbourhoods; Thread Lens follows one line of thinking; Journey Mode presents a chosen path; Evolution View lets you revisit how a space grew. Your spaces are saved in this browser. There is no account, analytics, or Mindflow server.</p><p>Optional AI requests go directly to the provider you configure. OpenAI explicitly advises against exposing secret keys in browser code, so use a restricted/revocable key and session-only storage where possible. OpenAI API billing is separate from a ChatGPT subscription.</p><div class="source-links"><a href="https://developers.openai.com/api/reference/overview#authentication" target="_blank" rel="noopener">OpenAI API security guidance</a><a href="https://docs.venice.ai/api-reference/endpoint/chat/completions" target="_blank" rel="noopener">Venice Chat Completions docs</a></div></div><aside><strong>Support free tools</strong><p>If Mindflow earns a place in your thinking, optional support helps keep it free.</p><a class="button kofi full" href="https://ko-fi.com/smjp53096" target="_blank" rel="noopener">Support on Ko-fi</a><details><summary>Crypto addresses</summary><div id="wallets"></div><small>Check the network and address carefully. Crypto transfers cannot be reversed.</small></details></aside></div></dialog>
 
-  <dialog id="welcomeDialog" class="modal welcome-modal"><div class="welcome-art" aria-hidden="true"><span></span><span></span><span></span><i></i></div><span class="eyebrow">A place to think in your own shape</span><h1>Welcome to Mindflow</h1><p>Catch ideas without forcing them into a list. Move them around, draw relationships, and return when the picture becomes clearer.</p><div class="welcome-choices"><button id="startSampleBtn" class="button primary" type="button">Explore a sample space</button><button id="startBlankBtn" class="button secondary" type="button">Start with a blank canvas</button></div><small>No account. No tracking. Your work stays in this browser.</small></dialog>
 
   <div id="toasts" class="toasts" aria-live="polite" aria-atomic="true"></div>
   <script>/*__APP__*/</script>
